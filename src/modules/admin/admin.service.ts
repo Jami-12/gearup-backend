@@ -26,6 +26,10 @@ const updateUserStatus = async (
     throw new Error("User not found.");
   }
 
+  if (userExists.activeStatus === status) {
+    throw new Error(`User is already ${status.toLowerCase()}`);
+  }
+
   const updatedStatus = await prisma.user.update({
     where: {
       id: userId,

@@ -1,10 +1,9 @@
-import { title } from "node:process";
 import { prisma } from "../../lib/prisma";
 import {
   ICreatePropertyInput,
   IPropertiesQuery,
   IUpdatePropertyInput,
-} from "./properties.interface";
+} from "./gear.interface";
 
 const createPropertiesIntoDB = async (
   landlordId: string,
@@ -20,6 +19,7 @@ const createPropertiesIntoDB = async (
       propertyType: payload.propertyType,
       amenities: payload.amenities,
       landlordId: landlordId,
+      categoryId: payload.categoryId,
     },
   });
   return newPropertie;
@@ -30,14 +30,33 @@ const getAllProperties = async (query: IPropertiesQuery) => {
   const page = query.page ? Number(query.page) : 1;
   const skip = (page - 1) * limit;
 
-  let whereConditions: any = {};
+  const whereConditions: any = {};
 
   if (query.searchTerm) {
     whereConditions.OR = [
       { propertyType: { contains: query.searchTerm, mode: "insensitive" } },
       { title: { contains: query.searchTerm, mode: "insensitive" } },
       { location: { contains: query.searchTerm, mode: "insensitive" } },
+      { description: { contains: query.searchTerm, mode: "insensitive" } },
     ];
+  }
+
+  if (query.categoryId || query.category) {
+    whereConditions.categoryId = query.categoryId ?? query.category;
+  }
+
+  if (query.priceMin || query.priceMax) {
+    whereConditions.price = {};
+    if (query.priceMin) whereConditions.price.gte = Number(query.priceMin);
+    if (query.priceMax) whereConditions.price.lte = Number(query.priceMax);
+  }
+
+  if (query.availability || query.availabilityStatus) {
+    whereConditions.availabilityStatus = query.availability ?? query.availabilityStatus;
+  }
+
+  if (query.brand) {
+    whereConditions.propertyType = { contains: query.brand, mode: "insensitive" };
   }
 
   const totalProperties = await prisma.properties.count({
@@ -46,6 +65,9 @@ const getAllProperties = async (query: IPropertiesQuery) => {
 
   const properties = await prisma.properties.findMany({
     where: whereConditions,
+    include: {
+      category: true,
+    },
     take: limit,
     skip: skip,
     orderBy: {
@@ -62,6 +84,16 @@ const getAllProperties = async (query: IPropertiesQuery) => {
     },
     properties,
   };
+};
+
+const getMyProperties = async (landlordId: string) => {
+  const properties = await prisma.properties.findMany({
+    where: { landlordId },
+    include: { category: true },
+    orderBy: { createdAt: "desc" },
+  });
+
+  return properties;
 };
 
 const updatePropertyIntoDB = async (
@@ -122,10 +154,11 @@ const getPropertyById = async (propertyId: string) => {
   return property;
 };
 
-export const propertiesServices = {
+export const gearServices = {
   createPropertiesIntoDB,
   updatePropertyIntoDB,
   deleteProperties,
   getAllProperties,
+  getMyProperties,
   getPropertyById,
 };

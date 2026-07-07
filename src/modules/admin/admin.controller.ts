@@ -26,12 +26,6 @@ const updatedUserStatus = catchAsync(
       );
     }
 
-    if (activeStatus === "BANNED") {
-      throw new Error("User already banned");
-    } else if (activeStatus === "UNBANNED") {
-      throw new Error("User already unbanned");
-    }
-
     const result = await adminService.updateUserStatus(
       id as string,
       activeStatus,

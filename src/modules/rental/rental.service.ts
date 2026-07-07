@@ -77,6 +77,29 @@ const getAllRentalRequest = async (
 
   return requests;
 };
+const getMyIncomingRentalRequests = async (landlordId: string) => {
+  const requests = await prisma.rentalRequest.findMany({
+    where: {
+      properties: {
+        landlordId,
+      },
+    },
+    include: {
+      properties: true,
+      tenant: {
+        omit: {
+          password: true,
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+
+  return requests;
+};
+
 const getRentalRequestByID = async (tenantId: string, requestId: string) => {
   const request = await prisma.rentalRequest.findUnique({
     where: {
@@ -163,6 +186,7 @@ const approveOrRejectRentalRequestByLandload = async (
 export const rentalRequestServices = {
   createRentalRequest,
   getAllRentalRequest,
+  getMyIncomingRentalRequests,
   getRentalRequestByID,
   approveOrRejectRentalRequestByLandload,
 };

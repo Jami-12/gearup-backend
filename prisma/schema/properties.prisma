@@ -13,6 +13,7 @@ model Properties {
   landlord           User     @relation(fields: [landlordId], references: [id])
   
   rentalRequests     RentalRequest[]
+  reviews            Review[]
 
   categoryId         String?
   category           Category? @relation(fields: [categoryId], references: [id])

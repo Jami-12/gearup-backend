@@ -6,6 +6,8 @@ export interface ICreatePropertyInput {
   propertyType: string;
   availabilityStatus?: "AVAILABLE" | "BOOKED" | "RENTED";
   amenities?: string[];
+  categoryId?: string;
+  brand?: string;
 }
 
 export interface IUpdatePropertyInput extends ICreatePropertyInput {
@@ -18,4 +20,8 @@ export interface IPropertiesQuery extends ICreatePropertyInput {
   limit?: string;
   sortOrder?: string;
   sortBy?: string;
+  category?: string;
+  priceMin?: string;
+  priceMax?: string;
+  availability?: string;
 }

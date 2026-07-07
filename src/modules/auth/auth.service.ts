@@ -12,7 +12,13 @@ import { SignOptions } from "jsonwebtoken";
 const registerUser = async (payload: IRegisterUser) => {
   const { name, email, password, profileImage, activeStatus, role } = payload;
 
-  if (role === "ADMIN") {
+  const normalizedRole = role === "PROVIDER" || role === "LANDLORD"
+    ? "PROVIDER"
+    : role === "ADMIN"
+      ? "ADMIN"
+      : "CUSTOMER";
+
+  if (normalizedRole === "ADMIN") {
     throw new Error("Admin registration is not allowed");
   }
 
@@ -22,18 +28,20 @@ const registerUser = async (payload: IRegisterUser) => {
   if (userExists) {
     throw new Error("User already exists");
   }
+
   const hashedPassword = await bcrypt.hash(
     password,
     Number(config.bcrypt_salt_rounds),
   );
+
   const createdUser = await prisma.user.create({
     data: {
-      name: name,
-      email: email,
+      name,
+      email,
       password: hashedPassword,
-      profileImage: profileImage,
-      activeStatus: activeStatus,
-      role: role,
+      profileImage,
+      activeStatus: activeStatus ?? "UNBANNED",
+      role: normalizedRole,
     },
   });
 

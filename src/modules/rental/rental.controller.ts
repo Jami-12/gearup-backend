@@ -50,6 +50,22 @@ const getAllRentalRequest = catchAsync(
   },
 );
 
+const getIncomingRentalRequests = catchAsync(
+  async (req: Request, res: Response, next: NextFunction) => {
+    const landlordId = req.user?.id as string;
+    const result = await rentalRequestServices.getMyIncomingRentalRequests(
+      landlordId,
+    );
+
+    sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "Incoming rental requests returned successfully",
+      data: result,
+    });
+  },
+);
+
 const getRentalRequestByID = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
     const tenantId = req.user?.id as string;
@@ -112,6 +128,7 @@ const approveOrRejectRentalRequest = catchAsync(
 export const rentalRequestController = {
   createdRentalRequest,
   getAllRentalRequest,
+  getIncomingRentalRequests,
   getRentalRequestByID,
   approveOrRejectRentalRequest,
 };

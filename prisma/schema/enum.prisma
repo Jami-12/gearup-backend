@@ -1,6 +1,6 @@
 enum Role {
-  TENANT
-  LANDLORD
+  CUSTOMER
+  PROVIDER
   ADMIN
 }
 

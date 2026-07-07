@@ -5,15 +5,11 @@ import { auth } from "../../middleware/auth";
 
 const router = Router();
 
-router.post(
-  "/register",
-  auth(Role.TENANT, Role.LANDLORD),
-  authController.registerUser,
-);
+router.post("/register", authController.registerUser);
 router.post("/login", authController.loginUser);
 router.get(
   "/me",
-  auth(Role.TENANT, Role.LANDLORD, Role.ADMIN),
+  auth(Role.CUSTOMER, Role.PROVIDER, Role.ADMIN),
   authController.getMyProfile,
 );
 // router.put(
