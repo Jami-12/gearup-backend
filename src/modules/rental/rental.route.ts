@@ -7,19 +7,19 @@ const router = Router();
 
 router.post(
   "/",
-  auth(Role.TENANT),
+  auth(Role.CUSTOMER),
   rentalRequestController.createdRentalRequest,
 );
-router.get("/", auth(Role.TENANT), rentalRequestController.getAllRentalRequest);
+router.get("/", auth(Role.CUSTOMER), rentalRequestController.getAllRentalRequest);
 
 router.get(
   "/:requestId",
-  auth(Role.TENANT),
+  auth(Role.CUSTOMER),
   rentalRequestController.getRentalRequestByID,
 );
 router.patch(
   "/:requestId/",
-  auth(Role.LANDLORD),
+  auth(Role.PROVIDER),
   rentalRequestController.approveOrRejectRentalRequest,
 );
 

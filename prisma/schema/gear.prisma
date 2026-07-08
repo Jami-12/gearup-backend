@@ -1,0 +1,28 @@
+model GearItem {
+  id String @id @default(uuid())
+
+  name        String @db.VarChar(255)
+  description String @db.Text
+
+  brand String @db.VarChar(100)
+
+  pricePerDay Float
+
+  stock Int
+
+  image String?
+
+  providerId String
+  provider   User   @relation(fields: [providerId], references: [id])
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  rentalOrders RentalOrder[]
+  reviews      Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("gear_items")
+}

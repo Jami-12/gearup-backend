@@ -3,8 +3,8 @@ export interface IRegisterUser {
   email: string;
   password: string;
   profileImage?: string;
-  role?: "ADMIN" | "CUSTOMER" | "PROVIDER" | "TENANT" | "LANDLORD";
-  activeStatus?: "BANNED" | "UNBANNED";
+  role?: "ADMIN" | "CUSTOMER" | "PROVIDER";
+  activeStatus?: "SUSPENDED" | "ACTIVE";
 }
 
 export interface ILoginPayload {

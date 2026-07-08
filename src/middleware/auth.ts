@@ -1,11 +1,11 @@
 import { NextFunction, Request, Response } from "express";
-import { Role } from "../../generated/prisma/enums";
-import { catchAsync } from "../utils/catchAsync";
-import config from "../config";
 
 import { JwtPayload } from "jsonwebtoken";
-import { prisma } from "../lib/prisma";
-import { jwtUtils } from "../lib/jsonWebToken";
+import { Role } from "../../generated/prisma/enums.js";
+import config from "../config/index.js";
+import { jwtUtils } from "../lib/jsonWebToken.js";
+import { prisma } from "../lib/prisma.js";
+import { catchAsync } from "../utils/catchAsync.js";
 
 declare global {
   namespace Express {
@@ -63,8 +63,8 @@ export const auth = (...requiredRoles: Role[]) => {
       throw new Error("User not found. Please log in again.");
     }
 
-    if (user.activeStatus === "BANNED") {
-      throw new Error("Your account has been banned. Please contact support.");
+    if (user.activeStatus === "SUSPENDED") {
+      throw new Error("Your account has been suspended. Please contact support.");
     }
 
     req.user = {

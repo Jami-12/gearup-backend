@@ -5,7 +5,7 @@ import { reviewController } from "./review.controller";
 
 const router = Router();
 
-router.post("/", auth(Role.TENANT), reviewController.createReview);
+router.post("/", auth(Role.CUSTOMER), reviewController.createReview);
 router.get("/:propertyId", reviewController.getReviewsByProperty);
 
 export const reviewRouter = router;

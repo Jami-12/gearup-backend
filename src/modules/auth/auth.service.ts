@@ -1,26 +1,23 @@
 import bcrypt from "bcryptjs";
-import { prisma } from "../../lib/prisma";
-import {
-  ILoginPayload,
-  IRegisterUser,
-  IUpdatedUserProfile,
-} from "./auth.interface";
-import config from "../../config";
-import { jwtUtils } from "../../lib/jsonWebToken";
+
 import { SignOptions } from "jsonwebtoken";
+import { jwtUtils } from "../../lib/jsonWebToken.js";
+import config from "../../config/index.js";
+import { prisma } from "../../lib/prisma.js";
+import { ILoginPayload, IRegisterUser } from "./auth.interface.js";
 
 const registerUser = async (payload: IRegisterUser) => {
   const { name, email, password, profileImage, activeStatus, role } = payload;
 
-  const normalizedRole = role === "PROVIDER" || role === "LANDLORD"
+  const normalizedRole = role === "PROVIDER"
     ? "PROVIDER"
     : role === "ADMIN"
       ? "ADMIN"
       : "CUSTOMER";
 
-  if (normalizedRole === "ADMIN") {
-    throw new Error("Admin registration is not allowed");
-  }
+  // if (normalizedRole === "ADMIN") {
+  //   throw new Error("Admin registration is not allowed");
+  // }
 
   const userExists = await prisma.user.findUnique({
     where: { email },
@@ -40,7 +37,7 @@ const registerUser = async (payload: IRegisterUser) => {
       email,
       password: hashedPassword,
       profileImage,
-      activeStatus: activeStatus ?? "UNBANNED",
+      activeStatus: activeStatus ?? "ACTIVE",
       role: normalizedRole,
     },
   });
@@ -69,8 +66,8 @@ const loginUser = async (payload: ILoginPayload) => {
     throw new Error("Invalid password");
   }
 
-  if (user.activeStatus === "BANNED") {
-    throw new Error("Your account has been banned. Please contact support.");
+  if (user.activeStatus === "SUSPENDED") {
+    throw new Error("Your account has been suspended. Please contact support.");
   }
 
   const jwtPayload = {

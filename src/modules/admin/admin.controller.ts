@@ -20,9 +20,9 @@ const updatedUserStatus = catchAsync(
     const { id } = req.params;
     const { activeStatus } = req.body;
 
-    if (activeStatus !== "BANNED" && activeStatus !== "UNBANNED") {
+    if (activeStatus !== "SUSPENDED" && activeStatus !== "ACTIVE") {
       throw new Error(
-        "Invalid status. Status must be either 'BANNED' or 'UNBANNED'.",
+        "Invalid status. Status must be either 'SUSPENDED' or 'ACTIVE'.",
       );
     }
 

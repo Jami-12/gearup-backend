@@ -1,15 +1,21 @@
 model Payment {
-  id               String        @id @default(uuid())
-  rentalRequestId  String        @unique
-  rentalRequest    RentalRequest @relation(fields: [rentalRequestId], references: [id])
+  id               String   @id @default(uuid())
+
+  rentalOrderId    String   @unique
+  rentalOrder      RentalOrder @relation(fields: [rentalOrderId], references: [id])
+
   amount           Float
-  method           String
-  provider         String?
+
+  provider         PaymentProvider
+
   transactionId    String?
-  status           String        @default("PENDING")
+
+  status           PaymentStatus @default(PENDING)
+
   paidAt           DateTime?
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
 
   @@map("payments")
 }

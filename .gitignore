@@ -3,4 +3,7 @@ dist
 generated
 .env
 /generated/prisma
+<<<<<<< HEAD
 .vercel
+=======
+>>>>>>> 2bb6af1e7e00abd57a63027d4d06393090aa20ac

@@ -1,13 +1,12 @@
-import { prisma } from "../../lib/prisma";
+import { prisma } from "../../lib/prisma.js";
 
 const getAllUser = async () => {
-  // ডাটাবেজ থেকে সরাসরি সব ইউজার নিয়ে আসা (পাসওয়ার্ড ছাড়া)
   const allUsers = await prisma.user.findMany({
     orderBy: {
-      createdAt: "desc", // নতুন ইউজারদের সিরিয়াল অনুযায়ী আগে দেখাবে
+      createdAt: "desc", 
     },
     omit: {
-      password: true, // সিকিউরিটির জন্য পাসওয়ার্ড বাদ দেওয়া হলো
+      password: true,
     },
   });
 
@@ -16,7 +15,7 @@ const getAllUser = async () => {
 
 const updateUserStatus = async (
   userId: string,
-  status: "BANNED" | "UNBANNED",
+  status: "SUSPENDED" | "ACTIVE",
 ) => {
   const userExists = await prisma.user.findUnique({
     where: { id: userId },

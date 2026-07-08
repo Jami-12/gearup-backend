@@ -5,7 +5,7 @@ import { paymentController } from "./payment.controller";
 
 const router = Router();
 
-router.post("/create", auth(Role.TENANT), paymentController.createPayment);
-router.get("/", auth(Role.TENANT), paymentController.getPaymentsByUser);
+router.post("/create", auth(Role.CUSTOMER), paymentController.createPayment);
+router.get("/", auth(Role.CUSTOMER), paymentController.getPaymentsByUser);
 
 export const paymentRouter = router;
